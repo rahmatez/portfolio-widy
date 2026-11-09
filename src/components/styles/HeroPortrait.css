@@ -1,0 +1,43 @@
+.hero-portrait {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.hero-portrait-in {
+  position: relative;
+  height: 90vh;
+  max-height: 1080px;
+}
+
+.hero-portrait-in img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  height: 100%;
+  width: auto;
+  filter: drop-shadow(0 0 2px var(--portraitRim));
+  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+}
+
+.hero-portrait-glow {
+  position: absolute;
+  left: 50%;
+  top: 8%;
+  width: 125%;
+  height: 80%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    var(--glowStrong),
+    var(--glowSoft) 55%,
+    transparent 100%
+  );
+  filter: blur(30px);
+}

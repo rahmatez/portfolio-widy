@@ -1,0 +1,138 @@
+.awards-section {
+  position: relative;
+  background-color: var(--maroonColor);
+  padding: 120px 0 100px;
+  overflow: hidden;
+}
+
+.awards-container {
+  margin: auto;
+}
+
+.awards-section h2 {
+  margin: 0 0 60px;
+  font-size: 70px;
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--creamColor);
+}
+
+.awards-section h2 > span {
+  color: var(--bandAccent);
+}
+
+.awards-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid rgba(243, 233, 215, 0.25);
+}
+
+.awards-row {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 24px;
+  align-items: baseline;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(243, 233, 215, 0.25);
+  transition: padding 0.3s ease, background-color 0.3s ease;
+}
+
+.awards-row:hover {
+  padding-left: 16px;
+  padding-right: 16px;
+  background-color: rgba(26, 10, 7, 0.3);
+}
+
+.awards-year {
+  font-size: 15px;
+  color: var(--bandAccent);
+  font-weight: 500;
+}
+
+.awards-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--creamColor);
+}
+
+.awards-detail {
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(243, 233, 215, 0.8);
+}
+
+.awards-marquee {
+  margin-top: 80px;
+}
+
+.awards-cert {
+  display: block;
+  margin: 12px 24px 12px 0;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 4px;
+  cursor: zoom-in;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.awards-cert:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(26, 10, 7, 0.45);
+}
+
+.awards-cert:focus-visible {
+  outline: 2px solid var(--creamColor);
+  outline-offset: 3px;
+}
+
+.awards-marquee img {
+  display: block;
+  height: 260px;
+  width: auto;
+  border-radius: 4px;
+  background-color: #fff;
+}
+
+@media only screen and (max-width: 900px) {
+  .awards-section {
+    padding: 80px 0 70px;
+  }
+
+  .awards-section h2 {
+    font-size: 44px;
+    margin-bottom: 40px;
+  }
+
+  .awards-section .awards-container {
+    width: calc(100% - 30px);
+    max-width: none;
+  }
+
+  .awards-row {
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 4px 12px;
+  }
+
+  .awards-detail {
+    grid-column: 2;
+  }
+
+  .awards-title {
+    font-size: 20px;
+  }
+
+  .awards-marquee {
+    margin-top: 50px;
+  }
+
+  .awards-cert {
+    margin-right: 16px;
+  }
+
+  .awards-marquee img {
+    height: 180px;
+  }
+}

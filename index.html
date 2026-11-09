@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ece7e1" />
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+          document.querySelector('meta[name="theme-color"]').content = "#1a0a07";
+        }
+      } catch (e) {}
+    </script>
+    <title>Tri Nur Widiya Ningrum | Legal Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio of Tri Nur Widiya Ningrum, S.H., a law graduate of Brawijaya University focused on Economic and Business Law, with national moot court wins and legal experience at CNN Indonesia."
+    />
+    <meta property="og:title" content="Tri Nur Widiya Ningrum | Legal Portfolio" />
+    <meta
+      property="og:description"
+      content="Law graduate focused on Economic and Business Law. Legal research, drafting, and advocacy."
+    />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
