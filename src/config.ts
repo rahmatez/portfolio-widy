@@ -324,11 +324,11 @@ export const config = {
       { highlight: "Top 8th", detail: "National Legal Opinion Competition Pekan Hukum Pidana" },
       { highlight: "Microsoft Office Desktop Application", detail: "– excellent grade" },
     ],
-    photos: [
-      { src: "/images/achievement/akm.webp", alt: "On stage at NMCC Abdul Kahar Mudzakkir X" },
-      { src: "/images/achievement/tjokorda.webp", alt: "Team with the 1st winner banner at Piala Tjokorda Raka Dherana VIII" },
-      { src: "/images/achievement/munir.webp", alt: "Award ceremony in the Munir Human Rights Museum ballroom" },
-    ] as Photo[],
+    clips: [
+      { video: "/videos/achievement/akm.mp4", poster: "/images/achievement/akm.webp", alt: "On stage at NMCC Abdul Kahar Mudzakkir X" },
+      { video: "/videos/achievement/tjokorda.mp4", poster: "/images/achievement/tjokorda.webp", alt: "Team with the 1st winner banner at Piala Tjokorda Raka Dherana VIII" },
+      { video: "/videos/achievement/munir.mp4", poster: "/images/achievement/munir.webp", alt: "Award ceremony in the Munir Human Rights Museum ballroom" },
+    ],
   },
   certificates: [
     { image: "outstanding-2025", alt: "Certificate of appreciation for student achievement, 2025" },

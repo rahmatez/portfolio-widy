@@ -1,28 +1,53 @@
-import { useState } from "react";
+import { useEffect, useRef } from "react";
 import { config } from "../config";
-import ImageViewer from "./ImageViewer";
 import "./styles/Achievement.css";
 
 const Achievement = () => {
-  const { items, photos } = config.achievements;
-  const [active, setActive] = useState<number | null>(null);
+  const { items, clips } = config.achievements;
+  const phonesRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const videos = Array.from(
+      phonesRef.current?.querySelectorAll<HTMLVideoElement>("video") ?? []
+    );
+    if (!videos.length) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // Load and play the clips only while they are on screen.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+          const video = target as HTMLVideoElement;
+          if (isIntersecting) {
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+    videos.forEach((video) => observer.observe(video));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section className="achievement-section section-container" id="achievement">
       <h2 className="section-heading achievement-heading reveal">Achievement</h2>
-      <div className="achievement-phones">
-        {photos.map((photo, index) => (
-          <button
-            type="button"
-            className="achievement-phone reveal"
-            key={photo.src}
-            onClick={() => setActive(index)}
-            aria-label={`View photo: ${photo.alt}`}
-            data-cursor="disable"
-          >
+      <div className="achievement-phones" ref={phonesRef}>
+        {clips.map((clip) => (
+          <div className="achievement-phone reveal" key={clip.video}>
             <span className="achievement-notch" aria-hidden="true"></span>
-            <img src={photo.src} alt="" loading="lazy" decoding="async" />
-          </button>
+            <video
+              src={clip.video}
+              poster={clip.poster}
+              aria-label={clip.alt}
+              muted
+              loop
+              playsInline
+              preload="none"
+            />
+          </div>
         ))}
       </div>
       <ul className="achievement-list">
@@ -32,14 +57,6 @@ const Achievement = () => {
           </li>
         ))}
       </ul>
-      {active !== null && (
-        <ImageViewer
-          images={photos}
-          index={active}
-          onChange={setActive}
-          onClose={() => setActive(null)}
-        />
-      )}
     </section>
   );
 };
