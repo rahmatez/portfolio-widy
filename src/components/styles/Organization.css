@@ -3,78 +3,8 @@
   padding: 120px 0 60px;
 }
 
-.organization-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 30px;
-  align-items: start;
-}
-
-.organization-card {
-  display: flex;
-  flex-direction: column;
-  border: 2px solid var(--maroonColor);
-  border-radius: 22px;
-  overflow: hidden;
-  background: var(--cardBg);
-}
-
-.organization-title {
-  margin: 0;
-  padding: 22px 24px;
-  min-height: 118px;
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  font-size: 15px;
-  line-height: 1.35;
-  font-weight: 800;
-  letter-spacing: 0.3px;
-  text-transform: uppercase;
-  color: var(--creamColor);
-  background-color: var(--maroonColor);
-}
-
-.organization-photo .gallery-item {
-  border-radius: 0;
-}
-
-.organization-date {
-  align-self: center;
-  margin: 22px 20px 6px;
-  padding: 8px 22px;
-  border: 2px solid var(--maroonColor);
-  border-radius: 50px;
-  font-size: 14px;
-  font-style: italic;
-  text-transform: uppercase;
-  text-align: center;
-}
-
-.organization-card .entry-points {
-  padding: 16px 24px 22px 44px;
-  font-size: 15px;
-}
-
-:root[data-theme="dark"] .organization-card,
-:root[data-theme="dark"] .organization-date {
-  border-color: var(--softBorder);
-}
-
-@media only screen and (max-width: 1100px) {
-  .organization-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media only screen and (max-width: 700px) {
   .organization-section {
     padding: 80px 0 30px;
-  }
-
-  .organization-grid {
-    grid-template-columns: 1fr;
   }
 }

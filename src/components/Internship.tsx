@@ -1,5 +1,5 @@
 import { config } from "../config";
-import EntryList from "./EntryList";
+import EntryExplorer from "./EntryExplorer";
 import "./styles/Entries.css";
 
 const Internship = () => {
@@ -9,7 +9,12 @@ const Internship = () => {
         <h2 className="section-heading band-heading reveal">
           Internship <br /> Experience
         </h2>
-        <EntryList entries={config.internships} />
+        <EntryExplorer
+          entries={config.internships}
+          label="Internship experience"
+          id="intern"
+          layout="tabs"
+        />
       </div>
     </section>
   );

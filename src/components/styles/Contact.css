@@ -33,6 +33,11 @@
   color: var(--mutedText);
 }
 
+.contact-item a,
+.contact-item > span {
+  min-width: 0;
+}
+
 .contact-item a {
   border-bottom: 1px solid transparent;
   transition: color 0.3s ease, border-color 0.3s ease;
@@ -41,6 +46,84 @@
 
 .contact-item a:hover {
   border-color: var(--accentColor);
+}
+
+.contact-copy {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 40px;
+  height: 40px;
+  margin-left: auto;
+  padding: 0 11px;
+  border: 1px solid var(--softBorder);
+  border-radius: 50px;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  color: var(--mutedText);
+  cursor: pointer;
+  opacity: 0.6;
+  transition:
+    opacity 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.contact-copy svg {
+  font-size: 17px;
+}
+
+/* Stays quiet until its row is pointed at or reached by keyboard. */
+.contact-item:hover .contact-copy,
+.contact-copy:focus-visible {
+  opacity: 1;
+}
+
+.contact-copy:hover,
+.contact-copy:focus-visible {
+  border-color: var(--accentColor);
+  color: var(--accentColor);
+}
+
+.contact-copy:focus-visible {
+  outline: 2px solid var(--accentColor);
+  outline-offset: 2px;
+}
+
+.contact-copy.is-copied {
+  opacity: 1;
+  border-color: var(--accentColor);
+  color: var(--onAccent);
+  background-color: var(--accentColor);
+}
+
+.contact-copy.is-failed {
+  opacity: 1;
+}
+
+/* No hover on touch screens, so always show the button there. */
+@media (hover: none) {
+  .contact-copy {
+    opacity: 1;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .contact-icon {
@@ -95,6 +178,12 @@
   .contact-item {
     font-size: 17px;
     gap: 14px;
+  }
+
+  .contact-copy {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 9px;
   }
 
   .contact-icon {

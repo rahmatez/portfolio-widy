@@ -31,34 +31,6 @@
   background-color: var(--accentColor);
 }
 
-.entry-list {
-  display: flex;
-  flex-direction: column;
-}
-
-.entry {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 60px;
-  align-items: start;
-  padding: 60px 0;
-  border-top: 1px solid var(--lineSolid);
-}
-
-/* Alternate the photo side, as the Canva slides do. */
-.entry:nth-child(even) .entry-text {
-  order: 2;
-}
-
-.entry-number {
-  display: block;
-  margin-bottom: 10px;
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 3px;
-  color: var(--accentColor);
-}
-
 .entry-title {
   margin: 0 0 10px;
   font-size: 30px;
@@ -85,10 +57,6 @@
   margin: auto;
 }
 
-.band .entry {
-  border-top-color: rgba(243, 233, 215, 0.2);
-}
-
 .band .entry-title {
   color: var(--creamColor);
 }
@@ -109,16 +77,6 @@
   .experience-note {
     margin: -18px 0 30px;
     font-size: 16px;
-  }
-
-  .entry {
-    grid-template-columns: 1fr;
-    gap: 26px;
-    padding: 40px 0;
-  }
-
-  .entry:nth-child(even) .entry-text {
-    order: 0;
   }
 
   .entry-title {

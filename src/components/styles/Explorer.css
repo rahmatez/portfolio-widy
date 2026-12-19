@@ -1,0 +1,434 @@
+/* ---- Entry explorer: pick an entry to read it ----
+   .xp--index  a list on the left, the chosen entry on the right (Experiences)
+   .xp--tabs   entries side by side, the chosen one opening below (Internship) */
+
+.xp {
+  display: grid;
+  align-items: start;
+}
+
+/* Each row's tab and panel become direct grid items. */
+.xp-row {
+  display: contents;
+}
+
+.xp-tab {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: var(--mutedText);
+  cursor: pointer;
+  transition:
+    color 0.25s ease,
+    padding 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.xp-tab:focus-visible {
+  outline: 2px solid var(--accentColor);
+  outline-offset: -2px;
+}
+
+.xp-tab-year {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.xp-tab-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.xp-tab-title {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.xp-tab.is-active .xp-tab-title {
+  font-weight: 600;
+}
+
+/* A small arrow that slides in on hover and stays on the open entry. */
+.xp-tab-mark {
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg) translateX(-6px);
+  opacity: 0;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.xp-tab:hover .xp-tab-mark,
+.xp-tab.is-active .xp-tab-mark {
+  opacity: 1;
+  transform: rotate(45deg) translateX(0);
+}
+
+/* ---- The open entry ---- */
+
+.xp-panel {
+  animation: xp-in 0.45s ease both;
+}
+
+.xp-panel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.xp-count {
+  font-size: 15px;
+  letter-spacing: 2px;
+  color: var(--mutedText);
+}
+
+.xp-count strong {
+  font-size: 26px;
+  color: var(--accentColor);
+}
+
+.xp-steps {
+  display: flex;
+  gap: 10px;
+}
+
+.xp-step {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--softBorder);
+  border-radius: 50%;
+  background: none;
+  font: inherit;
+  font-size: 18px;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.xp-step:hover,
+.xp-step:focus-visible {
+  border-color: var(--accentColor);
+  color: var(--onAccent);
+  background-color: var(--accentColor);
+}
+
+.xp-title {
+  margin-top: 0;
+}
+
+.xp-points {
+  margin-bottom: 30px;
+}
+
+.xp-points li {
+  animation: xp-in 0.45s ease both;
+}
+
+.xp-points li:nth-child(2) {
+  animation-delay: 0.05s;
+}
+
+.xp-points li:nth-child(3) {
+  animation-delay: 0.1s;
+}
+
+.xp-points li:nth-child(n + 4) {
+  animation-delay: 0.15s;
+}
+
+.xp-gallery {
+  animation: xp-in 0.5s 0.12s ease both;
+}
+
+@keyframes xp-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---- Index layout (Experiences) ---- */
+
+.xp--index {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: 60px;
+  border-top: 1px solid var(--lineSolid);
+}
+
+.xp--index .xp-tab {
+  grid-column: 1;
+  padding: 18px 14px 18px 0;
+  border-bottom: 1px solid var(--lineSolid);
+}
+
+.xp--index .xp-tab:hover {
+  padding-left: 10px;
+  color: var(--textColor);
+  background-color: var(--softBg);
+}
+
+.xp--index .xp-tab.is-active {
+  padding-left: 18px;
+  color: var(--onAccent);
+  background-color: var(--accentColor);
+}
+
+.xp--index .xp-panel {
+  grid-column: 2;
+  position: sticky;
+  top: 110px;
+  padding: 34px 0 20px;
+}
+
+/* Photos sit in one compact row so the whole entry fits on screen.
+   :nth-child(n) outranks the shared ".gallery-3 :first-child" rule. */
+.xp--index .xp-gallery {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+.xp--index .xp-gallery .gallery-item:nth-child(n) {
+  grid-column: auto;
+  aspect-ratio: 4 / 5;
+}
+
+.xp--index .xp-gallery.gallery-1 {
+  max-width: 50%;
+}
+
+.xp--index .xp-gallery.gallery-1 .gallery-item:nth-child(n) {
+  aspect-ratio: 1 / 1;
+}
+
+/* ---- Tabs layout (Internship on the maroon band, Organization on paper) ---- */
+
+.xp--tabs {
+  column-gap: 16px;
+}
+
+.xp--tabs .xp-tab {
+  grid-row: 1;
+  grid-template-columns: 48px minmax(0, 1fr) 18px;
+  align-items: start;
+  height: 100%;
+  padding: 26px 26px 26px 22px;
+  border: 1px solid var(--softBorder);
+  border-radius: 6px;
+}
+
+.xp--tabs .xp-tab-year {
+  font-size: 30px;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--accentColor);
+}
+
+.xp--tabs .xp-tab-title {
+  font-size: 19px;
+}
+
+.xp--tabs .xp-tab-period {
+  font-size: 14px;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.xp--tabs .xp-tab-mark {
+  align-self: center;
+}
+
+.xp--tabs .xp-tab:hover {
+  border-color: var(--accentColor);
+  color: var(--textColor);
+  background-color: var(--softBg);
+}
+
+/* The open tab takes the maroon of the Canva title bars. */
+.xp--tabs .xp-tab.is-active {
+  border-color: var(--maroonColor);
+  color: var(--creamColor);
+  background-color: var(--maroonColor);
+}
+
+.xp--tabs .xp-tab.is-active .xp-tab-year {
+  color: var(--bandAccent);
+}
+
+.xp--tabs .xp-tab.is-active .xp-tab-mark {
+  transform: rotate(135deg);
+}
+
+.xp--tabs .xp-tab:focus-visible {
+  outline-offset: 3px;
+}
+
+.xp--tabs .xp-panel {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 60px;
+  align-items: start;
+  margin-top: 16px;
+  padding: 48px 0 0;
+  border-top: 1px solid var(--lineSolid);
+}
+
+/* Two photos stack one above the other so each stays large. */
+.xp--tabs .xp-gallery.gallery-2 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* On the maroon band the open tab turns into the cream paper instead. */
+.band .xp--tabs .xp-tab {
+  border-color: rgba(243, 233, 215, 0.25);
+  color: rgba(243, 233, 215, 0.75);
+}
+
+.band .xp--tabs .xp-tab-year {
+  color: var(--bandAccent);
+}
+
+.band .xp--tabs .xp-tab:hover {
+  border-color: var(--bandAccent);
+  color: var(--creamColor);
+  background-color: rgba(243, 233, 215, 0.06);
+}
+
+.band .xp--tabs .xp-tab.is-active {
+  border-color: var(--creamColor);
+  color: var(--maroonColor);
+  background-color: var(--creamColor);
+}
+
+.band .xp--tabs .xp-tab.is-active .xp-tab-year {
+  color: var(--accentColor);
+}
+
+.band .xp--tabs .xp-tab:focus-visible {
+  outline-color: var(--bandAccent);
+}
+
+.band .xp--tabs .xp-panel {
+  border-top-color: rgba(243, 233, 215, 0.2);
+}
+
+.band .xp--tabs .xp-count {
+  color: rgba(243, 233, 215, 0.7);
+}
+
+.band .xp--tabs .xp-count strong {
+  color: var(--bandAccent);
+}
+
+.band .xp--tabs .xp-step {
+  border-color: rgba(243, 233, 215, 0.35);
+}
+
+.band .xp--tabs .xp-step:hover,
+.band .xp--tabs .xp-step:focus-visible {
+  border-color: var(--bandAccent);
+  color: var(--maroonColor);
+  background-color: var(--bandAccent);
+}
+
+/* ---- Phones and tablets: both layouts read as an accordion ---- */
+
+@media only screen and (max-width: 900px) {
+  .xp {
+    display: block;
+  }
+
+  .xp-row {
+    display: block;
+  }
+
+  .xp .xp-tab {
+    grid-template-columns: 48px minmax(0, 1fr) 18px;
+    align-items: center;
+    padding: 16px 12px 16px 0;
+    scroll-margin-top: 90px;
+  }
+
+  .xp--index .xp-tab:hover {
+    padding-left: 0;
+    background: none;
+  }
+
+  .xp .xp-tab.is-active {
+    padding-left: 12px;
+  }
+
+  .xp .xp-tab-mark,
+  .xp .xp-tab:hover .xp-tab-mark {
+    opacity: 1;
+    transform: rotate(135deg);
+  }
+
+  .xp .xp-tab.is-active .xp-tab-mark {
+    transform: rotate(-45deg) translateY(4px);
+  }
+
+  .xp--index .xp-panel {
+    position: static;
+    padding: 22px 0 34px;
+    border-bottom: 1px solid var(--lineSolid);
+  }
+
+  .xp--tabs .xp-tab {
+    height: auto;
+    margin-top: 12px;
+    padding: 18px 14px;
+  }
+
+  .xp--tabs .xp-tab-year {
+    font-size: 24px;
+  }
+
+  .xp--tabs .xp-tab-title {
+    font-size: 17px;
+  }
+
+  .xp--tabs .xp-panel {
+    display: block;
+    margin-top: 0;
+    padding: 24px 0 12px;
+    border-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xp-panel,
+  .xp-points li,
+  .xp-gallery {
+    animation: none;
+  }
+
+  .xp-tab,
+  .xp-tab-mark {
+    transition: none;
+  }
+}

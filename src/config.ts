@@ -8,6 +8,15 @@ export interface Photo {
   position?: string;
 }
 
+export type CertificateGroup = "awards" | "delegate" | "courses";
+
+export interface Certificate {
+  // File name under /images/certificates (thumbnail) and /full (scan).
+  image: string;
+  group: CertificateGroup;
+  alt: string;
+}
+
 export interface Entry {
   title: string;
   period: string;
@@ -247,14 +256,12 @@ export const config = {
       period: "Aug 2026 - Present",
       location: "Jakarta, Indonesia",
       points: [
-        "Managed Legal RACI tracking, weekly reporting, and legal clearance to support the department’s workflow and ensure completeness of legal requests.",
-        "Assisted in drafting, reviewing, and administering contracts, including event agreements, daily contracts, journalist/contributor agreements, and freelancer/project-based engagements.",
-        "Drafted and reviewed international media agreements, including agreements between CNN Indonesia and an Australian media company.",
-        "Conducted legal research on trademark infringement claims and developed potential legal arguments and defenses for CNN Indonesia.",
-        "Assisted in copyright enforcement and notice-and-takedown actions concerning unauthorized use and re-uploading of CNN Indonesia content.",
-        "Conducted contractual legal research and risk analysis on intellectual property, indemnity, liability, force majeure, termination, confidentiality, and dispute resolution provisions.",
-        "Participated in legal case discussions and supported the analysis of legal issues arising from CNN Indonesia’s business and media operations.",
-        "Supported the Legal team in contract administration, legal documentation, and day-to-day legal matters across editorial, event, media, and corporate activities.",
+        "Managed Legal RACI tracking, weekly reporting, and legal clearance to support departmental operations and ensure completeness of legal requests.",
+        "Assisted in drafting, reviewing, and administering various agreements, including event, journalist/contributor, freelancer, and project-based contracts.",
+        "Drafted and reviewed international media agreements, including cross-border agreements between CNN Indonesia and an Australian media company.",
+        "Conducted legal research and analysis on intellectual property matters, including trademark infringement claims, copyright violations, and potential legal defenses.",
+        "Supported copyright enforcement through notice-and-takedown procedures involving unauthorized use and redistribution of CNN Indonesia content.",
+        "Conducted contractual risk assessments and participated in legal case discussions concerning liability, indemnification, force majeure, termination, confidentiality, and dispute resolution.",
       ],
       photos: [
         { src: "/images/internship/cnn-1.webp", alt: "The CNN Indonesia newsroom" },
@@ -331,24 +338,24 @@ export const config = {
     ],
   },
   certificates: [
-    { image: "outstanding-2025", alt: "Certificate of appreciation for student achievement, 2025" },
-    { image: "outstanding-2024", alt: "Certificate of appreciation for student achievement, 2024" },
-    { image: "tjokorda-winner", alt: "1st Winner certificate, Piala Tjokorda Raka Dherana VIII" },
-    { image: "tjokorda-best", alt: "Best Witness and Expert certificate, Piala Tjokorda Raka Dherana VIII" },
-    { image: "akm-best", alt: "Best Witness and Expert certificate, Piala Abdul Kahar Mudzakkir X" },
-    { image: "akm-winner", alt: "1st Winner certificate, Piala Abdul Kahar Mudzakkir X" },
-    { image: "alsa-conference", alt: "Best Group certificate, ALSA Conference Singapore" },
-    { image: "ajls", alt: "Certificate of Publication, Asian Journal of Legal Studies" },
-    { image: "microsoft-office", alt: "Microsoft Office Desktop Application certificate" },
-    { image: "pekan-hukum-pidana", alt: "Participant certificate, National Legal Opinion Competition Pekan Hukum Pidana" },
-    { image: "awmun24", alt: "Receiving the delegate certificate at Asia World Model United Nations 2024" },
-    { image: "ayimun", alt: "Delegate certificate, Asia Youth International Model United Nations" },
-    { image: "awmun21", alt: "Delegate certificate, Asia World Model United Nations 2021" },
-    { image: "studec-germany", alt: "Studec Germany classes certificate" },
-    { image: "studec-korea", alt: "Studec South Korea classes certificate" },
-    { image: "studec-japan", alt: "Studec Japan classes certificate" },
-    { image: "studec-ireland", alt: "Studec Ireland classes certificate" },
-  ],
+    { image: "outstanding-2025", group: "awards", alt: "Certificate of appreciation for student achievement, 2025" },
+    { image: "outstanding-2024", group: "awards", alt: "Certificate of appreciation for student achievement, 2024" },
+    { image: "tjokorda-winner", group: "awards", alt: "1st Winner certificate, Piala Tjokorda Raka Dherana VIII" },
+    { image: "tjokorda-best", group: "awards", alt: "Best Witness and Expert certificate, Piala Tjokorda Raka Dherana VIII" },
+    { image: "akm-best", group: "awards", alt: "Best Witness and Expert certificate, Piala Abdul Kahar Mudzakkir X" },
+    { image: "akm-winner", group: "awards", alt: "1st Winner certificate, Piala Abdul Kahar Mudzakkir X" },
+    { image: "alsa-conference", group: "awards", alt: "Best Group certificate, ALSA Conference Singapore" },
+    { image: "ajls", group: "awards", alt: "Certificate of Publication, Asian Journal of Legal Studies" },
+    { image: "microsoft-office", group: "courses", alt: "Microsoft Office Desktop Application certificate" },
+    { image: "pekan-hukum-pidana", group: "delegate", alt: "Participant certificate, National Legal Opinion Competition Pekan Hukum Pidana" },
+    { image: "awmun24", group: "delegate", alt: "Receiving the delegate certificate at Asia World Model United Nations 2024" },
+    { image: "ayimun", group: "delegate", alt: "Delegate certificate, Asia Youth International Model United Nations" },
+    { image: "awmun21", group: "delegate", alt: "Delegate certificate, Asia World Model United Nations 2021" },
+    { image: "studec-germany", group: "courses", alt: "Studec Germany classes certificate" },
+    { image: "studec-korea", group: "courses", alt: "Studec South Korea classes certificate" },
+    { image: "studec-japan", group: "courses", alt: "Studec Japan classes certificate" },
+    { image: "studec-ireland", group: "courses", alt: "Studec Ireland classes certificate" },
+  ] as Certificate[],
   contact: {
     phone: "+62-822-7114-6002",
     email: "trinurwidyaningrum5@gmail.com",

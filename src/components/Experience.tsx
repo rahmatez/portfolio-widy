@@ -1,5 +1,5 @@
 import { config } from "../config";
-import EntryList from "./EntryList";
+import EntryExplorer from "./EntryExplorer";
 import "./styles/Entries.css";
 
 const Experience = () => {
@@ -11,7 +11,12 @@ const Experience = () => {
           My journey <span>starts</span> from here
         </p>
       </div>
-      <EntryList entries={config.experiences} numbered />
+      <EntryExplorer
+        entries={config.experiences}
+        label="Experiences"
+        id="xp"
+        layout="index"
+      />
     </section>
   );
 };
