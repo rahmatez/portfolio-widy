@@ -4,7 +4,6 @@ export class TextSplitter {
   words: Element[] = [];
   lines: Element[] = [];
   elements: Element[] = [];
-  selector: string | Function;
   private originalHTML: Map<Element, string> = new Map();
 
   constructor(target: string | Element | NodeListOf<Element> | Element[], vars?: { type?: string; linesClass?: string }) {
@@ -23,7 +22,6 @@ export class TextSplitter {
       elements = [target];
     }
 
-    this.selector = typeof target === "string" ? target : "";
     this.elements = elements;
 
     elements.forEach((element) => {

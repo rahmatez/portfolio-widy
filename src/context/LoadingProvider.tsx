@@ -1,60 +1,37 @@
-import {
-  createContext,
-  PropsWithChildren,
-  useContext,
-  useEffect,
-  useState,
-} from "react";
+import { PropsWithChildren, useEffect, useMemo, useState } from "react";
 import Loading from "../components/Loading";
-
-interface LoadingType {
-  isLoading: boolean;
-  setIsLoading: (state: boolean) => void;
-  setLoading: (percent: number) => void;
-}
-
-export const LoadingContext = createContext<LoadingType | null>(null);
+import { LoadingContext } from "./loadingContext";
 
 export const LoadingProvider = ({ children }: PropsWithChildren) => {
-  const [isLoading, setIsLoading] = useState(() => {
-    // Skip loading on mobile
-    if (window.innerWidth <= 1024) return false;
-    return true;
-  });
+  // The loader is desktop only.
+  const [skipLoader] = useState(() => window.innerWidth <= 1024);
+  const [isLoading, setIsLoading] = useState(!skipLoader);
   const [loading, setLoading] = useState(0);
 
-  const value = {
-    isLoading,
-    setIsLoading,
-    setLoading,
-  };
   useEffect(() => {
-    // Auto-start animations on mobile since the portrait loader is desktop only
-    if (window.innerWidth <= 1024) {
-      import("../components/utils/initialFX").then((module) => {
-        if (module.initialFX) {
-          setTimeout(() => {
-            module.initialFX();
-          }, 100);
-        }
-      });
-    }
-  }, []);
+    if (!skipLoader) return;
+    // Without the loader nothing else starts the intro animations.
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    import("../components/utils/initialFX").then((module) => {
+      if (cancelled) return;
+      timer = setTimeout(module.initialFX, 100);
+    });
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [skipLoader]);
 
-  useEffect(() => {}, [loading]);
+  const value = useMemo(
+    () => ({ isLoading, setIsLoading, setLoading }),
+    [isLoading]
+  );
 
   return (
-    <LoadingContext.Provider value={value as LoadingType}>
+    <LoadingContext.Provider value={value}>
       {isLoading && <Loading percent={loading} />}
       <main className="main-body">{children}</main>
     </LoadingContext.Provider>
   );
-};
-
-export const useLoading = () => {
-  const context = useContext(LoadingContext);
-  if (!context) {
-    throw new Error("useLoading must be used within a LoadingProvider");
-  }
-  return context;
 };

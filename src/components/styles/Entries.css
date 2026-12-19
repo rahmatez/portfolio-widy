@@ -1,0 +1,135 @@
+.experience-section {
+  margin: auto;
+  padding: 120px 0 60px;
+}
+
+.experience-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.experience-note {
+  margin: 0 0 58px;
+  font-size: 20px;
+  font-style: italic;
+  color: var(--mutedText);
+}
+
+.experience-note span {
+  display: inline-block;
+  margin: 0 6px;
+  padding: 4px 16px;
+  border-radius: 50px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--onAccent);
+  background-color: var(--accentColor);
+}
+
+.entry-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 60px;
+  align-items: start;
+  padding: 60px 0;
+  border-top: 1px solid var(--lineSolid);
+}
+
+/* Alternate the photo side, as the Canva slides do. */
+.entry:nth-child(even) .entry-text {
+  order: 2;
+}
+
+.entry-number {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: var(--accentColor);
+}
+
+.entry-title {
+  margin: 0 0 10px;
+  font-size: 30px;
+  line-height: 1.15;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  color: var(--accentColor);
+}
+
+.entry-meta {
+  margin: 0 0 22px;
+  font-size: 17px;
+  font-style: italic;
+  color: var(--mutedText);
+}
+
+.entry-points {
+  font-size: 16px;
+}
+
+/* On the maroon internship band */
+.internship-inner {
+  margin: auto;
+}
+
+.band .entry {
+  border-top-color: rgba(243, 233, 215, 0.2);
+}
+
+.band .entry-title {
+  color: var(--creamColor);
+}
+
+.band .entry-meta {
+  color: rgba(243, 233, 215, 0.75);
+}
+
+.band .gallery-item {
+  background: rgba(26, 10, 7, 0.3);
+}
+
+@media only screen and (max-width: 900px) {
+  .experience-section {
+    padding: 80px 0 30px;
+  }
+
+  .experience-note {
+    margin: -18px 0 30px;
+    font-size: 16px;
+  }
+
+  .entry {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    padding: 40px 0;
+  }
+
+  .entry:nth-child(even) .entry-text {
+    order: 0;
+  }
+
+  .entry-title {
+    font-size: 22px;
+  }
+
+  .entry-meta {
+    font-size: 15px;
+  }
+
+  .entry-points {
+    font-size: 15px;
+  }
+}

@@ -1,262 +1,361 @@
+// All site content lives here. Text follows the Canva portfolio
+// "Red Cream Bold Personal Portfolio Presentation".
+
+export interface Photo {
+  src: string;
+  alt: string;
+  // CSS object-position, to keep the subject in frame when cropped.
+  position?: string;
+}
+
+export interface Entry {
+  title: string;
+  period: string;
+  location?: string;
+  points: string[];
+  photos: Photo[];
+}
+
+const linkedin = "https://www.linkedin.com/in/trinurwidiyaningrum/";
+
 export const config = {
   developer: {
-    name: "Widi",
     fullName: "Tri Nur Widiya Ningrum",
     nameLines: ["Tri Nur", "Widiya Ningrum"],
+    role: "Legal Researcher",
+    tagline: "Specialized in Economic & Business Law",
+    cover: "/images/cover.webp",
     portrait: "/images/portrait.webp",
-    roles: [
-      { top: "Legal", bottom: "Researcher" },
-      { top: "Moot Court", bottom: "Advocate" },
-    ],
-  },
-  social: {
-    location: "Jakarta, Indonesia",
+    bio: "Born in Bandar Lampung on March 21st 2003, grew up with curiosity and a commitment to improve. I believe every experience is an opportunity to learn and make an impact. This portfolio showcases my journey, highlighting the knowledge, skills, and experiences that continue to shape my professional path.",
   },
   about: {
     title: "About Me",
+    heading: "I'm Tri Nur Widiya Ningrum",
     description:
-      "Law graduate of Brawijaya University focused on Economic and Business Law, named an outstanding student in 2024 and 2025. Now supporting the legal team at CNN Indonesia with pre-publication reviews, contracts, and legal research.",
+      "A Bachelor of Laws graduate specializing in Economic and Business Law, with proven academic excellence. Recognized as an outstanding law student (2024 and 2025) for achievements in prestigious national and international legal competitions. Gained practical experience through legal internships at CNN Indonesia and Polresta Malang Kota, with competencies in legal research, legal writing, legal analysis, and contract drafting. Demonstrates strong analytical and communication skills, adaptability, and a commitment to continuous professional development and delivering contributions both independently and in teams within a professional environment.",
+  },
+  education: {
+    school: "Brawijaya University",
+    period: "2021-2025",
+    location: "Malang, Indonesia",
+    gpa: "Cumulative GPA: 3.66/4.0",
+    gpaNote: "Very satisfactory",
+    photo: {
+      src: "/images/education/graduation.webp",
+      alt: "Tri Nur Widiya Ningrum at her graduation, holding her thesis",
+    },
+    campusPhoto: {
+      src: "/images/education/campus.webp",
+      alt: "Brawijaya University law graduates",
+    },
+    organizations: [
+      "Asian Law Student Associations (ALSA)",
+      "International Law Student Associations (ILSA)",
+    ],
+    organizationPhoto: {
+      src: "/images/education/organization.webp",
+      alt: "ALSA members together",
+    },
+  },
+  skills: {
+    list: [
+      "Mooting",
+      "Legal Writing",
+      "Legal Research",
+      "Project Coordinator",
+      "Advocacy",
+      "Legal Drafting",
+      "Analytical Thinking",
+      "Public Speaking",
+      "Microsoft Office",
+    ],
+    languages: [
+      { name: "English", level: "Professional" },
+      { name: "Indonesia", level: "Native" },
+    ],
+    photo: {
+      src: "/images/skills/delegates.webp",
+      alt: "Delegates with their national flags at an international conference",
+    },
   },
   experiences: [
     {
-      position: "Legal Intern, RACI Legal",
-      company: "CNN Indonesia",
-      period: "2026 - Present",
-      description:
-        "Conduct legal reviews and RACI Legal assessments for news and content before publication, help draft and review contracts, maintain monthly contract reports, and prepare legal opinions that support internal decisions.",
+      title:
+        "Delegate of National Moot Court Competition Piala Tjokorda Raka Dherana VIII",
+      period: "May - Oct 2024",
+      location: "Bali, Indonesia",
+      points: [
+        "Developed intellectual abilities in solving money laundering and terrorism law cases;",
+        "Led the preparation of counsel’s legal documents for moot court;",
+        "Applied substantive and procedural law in trial simulations, serving in roles such as judge and legal expert.",
+      ],
+      photos: [
+        { src: "/images/experience/tjokorda-1.webp", alt: "Brawijaya University team with the 1st winner banner", position: "50% 62%" },
+        { src: "/images/experience/tjokorda-2.webp", alt: "Holding the Best Witness and Jurist trophy", position: "50% 40%" },
+        { src: "/images/experience/tjokorda-3.webp", alt: "Judges' bench during the moot court trial" },
+      ],
     },
     {
-      position: "Bachelor of Laws",
-      company: "Brawijaya University",
-      period: "2025",
-      description:
-        "Completed a law degree from 2021 to 2025 with a 3.66/4.00 GPA and a focus on Economic and Business Law, while active in ALSA and ILSA.",
+      title: "Delegate of Asia World Model United Nations (AWMUN) 2024",
+      period: "May 2024",
+      location: "Bangkok, Thailand",
+      points: [
+        "Represented Indonesia as a UNHRC delegate and General Speakers’ List member on human rights issues;",
+        "Collaborated with 36 countries’ delegations to propose a draft resolution based on global human rights issues;",
+        "Conducted a moderated caucus and an unmoderated caucus;",
+        "Gained majority support through voting and speeches.",
+      ],
+      photos: [
+        { src: "/images/experience/awmun24-1.webp", alt: "Delegates negotiating during an unmoderated caucus" },
+        { src: "/images/experience/awmun24-2.webp", alt: "Seated behind the Indonesia placard", position: "50% 35%" },
+        { src: "/images/experience/awmun24-3.webp", alt: "Speaking during the UNHRC session" },
+      ],
     },
     {
-      position: "Speaker, OLMA 2024",
-      company: "ALSA LC Universitas Brawijaya",
-      period: "2024",
-      description:
-        "Presented the ALSA International Moot Court Competition to law students and led a Q&A on effective moot court techniques.",
+      title: "Delegate of National Legal Opinion Competition Pekan Hukum Pidana",
+      period: "Sep - Nov 2023",
+      location: "Malang, Indonesia",
+      points: [
+        "Conduct legal research with a team of 3 on asset forfeiture based on money laundering crimes from corruption in restoring state finance that occur in Indonesia;",
+        "Strengthening my legal reasoning and analytical skills through constructive feedback on interpreting statutes, case law, and legal principles.",
+      ],
+      photos: [
+        { src: "/images/experience/legal-opinion-1.webp", alt: "Competition score table", position: "50% 30%" },
+        { src: "/images/experience/legal-opinion-2.webp", alt: "Cover of the submitted legal opinion", position: "50% 20%" },
+        { src: "/images/certificates/full/pekan-hukum-pidana.webp", alt: "Participant certificate, Pekan Hukum Pidana" },
+      ],
     },
     {
-      position: "International Video Conference Moderator",
-      company: "Asian Law Students' Association",
-      period: "2022",
-      description:
-        "Moderated a cross-cultural discussion on plagiarism among students, managing Q&A sessions and speaker time for international participants.",
+      title: "Delegate of National Moot Court Competition Abdul Kahar Mudzakkir X",
+      period: "Mar - Aug 2023",
+      location: "Sleman, Indonesia",
+      points: [
+        "Enhanced analytical and research skills in resolving Intellectual Property Rights (IPR) law cases;",
+        "Directed team in drafting IPR legal documents for counsel;",
+        "Executed IPR issue resolution as a justice collaborator in a mock trial.",
+      ],
+      photos: [
+        { src: "/images/experience/akm-1.webp", alt: "Team on stage with the 1st winner board", position: "50% 55%" },
+        { src: "/images/experience/akm-2.webp", alt: "Raising the winner's trophy" },
+        { src: "/images/experience/akm-3.webp", alt: "Team celebrating after the announcement" },
+      ],
     },
     {
-      position: "Legal Intern",
-      company: "Reskrim Polresta Malang Kota",
-      period: "2022",
-      description:
-        "Assisted with police investigation reports, witness summons, and assignment orders, organized case files, and joined legal research and case discussions.",
+      title:
+        "Delegate of the 2023 Asia Virtual BABSEACLE Mock CLE Evidence Exclusionary Hearing Workshops",
+      period: "Jan 2023",
+      location: "Online",
+      points: [
+        "Carried out legal research on oral advocacy and courtroom procedure through extensive mock hearings;",
+        "Engaged in an international virtual courtroom simulation;",
+        "Collaborated on team-based virtual legal simulations to present evidence-based arguments per Clinical Legal Education (CLE) standards.",
+      ],
+      photos: [
+        { src: "/images/experience/babseacle-1.webp", alt: "Case packet, Zaltanu Public Prosecutions v Eltra Parker", position: "50% 0%" },
+      ],
     },
     {
-      position: "Person in Charge, Bondfesting",
-      company: "Asian Law Students' Association",
-      period: "2022",
-      description:
-        "Directed 5 cross-functional teams across planning, logistics, funding, and permits, and partnered with ALSA chapters across East Java.",
-    },
-  ],
-  projects: [
-    {
-      id: 1,
-      featured: false,
-      title: "CNN Indonesia",
-      category: "RACI Legal Internship, Aug 2026 - Present, Jakarta",
-      technologies: "Pre-publication review, contracts, legal opinions",
-      image: "/images/work/cnn.webp",
-      description:
-        "Reviews news and content before publication to identify legal and compliance risks, supports contract drafting and monthly reporting, and researches legal cases to prepare opinions for internal decisions.",
+      title: "Delegate of ALSA International Moot Court Competition (AIMCC)",
+      period: "Apr - Oct 2022",
+      location: "Seoul, South Korea",
+      points: [
+        "Collaborated with a team of 5 on International Investment Arbitration research and analysis for arbitration dispute resolutions;",
+        "Drafted Claimant memoranda;",
+        "Executed dispute resolution by delivering the Claimant’s oral advocacy before the arbitration tribunal.",
+      ],
+      photos: [
+        { src: "/images/experience/aimcc-1.webp", alt: "Oral rounds before the arbitration tribunal" },
+        { src: "/images/experience/aimcc-2.webp", alt: "The Indonesian team at AIMCC Korea" },
+        { src: "/images/experience/aimcc-3.webp", alt: "All AIMCC participants together" },
+      ],
     },
     {
-      id: 2,
-      featured: false,
-      title: "Reskrim Polresta Malang Kota",
-      category: "Legal Internship, Apr - Jun 2022, Malang",
-      technologies: "Investigation reports, case files, legal research",
-      image: "/images/work/polresta.webp",
-      description:
-        "Helped prepare police investigation reports, summons letters, and assignment orders for case files delegated to the Public Prosecution Service, and supported research on murder, fraud, and theft cases.",
+      title: "Delegate of Asian Journal of Legal Studies (AJLS) Vol. 10",
+      period: "Apr - Aug 2022",
+      points: [
+        "Carried out legal analysis on human rights issues related to COVID-19 in ASEAN;",
+        "Published an article with the theme “The urgency of Privacy and Data Protection in Indonesia from the Perspective of Human Rights”.",
+      ],
+      photos: [
+        { src: "/images/certificates/full/ajls.webp", alt: "Certificate of Publication, Asian Journal of Legal Studies" },
+        { src: "/images/experience/ajls-2.webp", alt: "Cover of the Asian Journal of Legal Studies Vol. 10" },
+        { src: "/images/experience/ajls-3.webp", alt: "Table of contents listing the article", position: "50% 0%" },
+      ],
     },
     {
-      id: 3,
-      featured: true,
-      title: "Piala Tjokorda Raka Dherana VIII",
-      category: "National Moot Court, 1st Winner, 2024",
-      technologies:
-        "Money laundering and terrorism law, counsel documents, judge and expert roles",
-      image: "/images/work/tjokorda.webp",
-      description:
-        "Led the preparation of counsel's legal documents and applied substantive and procedural law in trial simulations. Also won Best Witness and Jurist.",
+      title: "Delegate of ALSA Conference (AC) Singapore",
+      period: "Oct 2021 - Jan 2022",
+      location: "Jakarta, Indonesia",
+      points: [
+        "Presented the Indonesian National Chapters’ culture in international legal discussions;",
+        "Performed in-depth research on legal issues presented during the conference and MOCK CGM to construct arguments and a proposal;",
+        "Partnered with 17 countries in FGDs, delivering oral advocacy and critical analysis to develop policy recommendations to resolve disputes.",
+      ],
+      photos: [
+        { src: "/images/experience/alsa-conference-1.webp", alt: "Delegates in the virtual conference" },
+        { src: "/images/experience/alsa-conference-2.webp", alt: "With a fellow delegate", position: "50% 55%" },
+        { src: "/images/experience/alsa-conference-3.webp", alt: "Group A4 presentation on access to justice", position: "50% 30%" },
+      ],
     },
     {
-      id: 4,
-      featured: true,
-      title: "Piala Abdul Kahar Mudzakkir X",
-      category: "National Moot Court, 1st Winner, 2023",
-      technologies: "Intellectual property law, legal drafting, mock trial",
-      image: "/images/work/akm.webp",
-      description:
-        "Directed the team drafting intellectual property documents for counsel and resolved the case in a mock trial as a justice collaborator. Also won Best Witness and Jurist.",
+      title: "Exchange Program Studec International",
+      period: "Aug 2021",
+      location: "Online",
+      points: [
+        "Engaged in academic and cultural activities (Ireland, Korea, Japan, and Germany) that fostered intercultural understanding and collaboration, gaining insight into regional development leadership and educational systems;",
+        "Engaged in group projects and discussions with international peers to resolve the problem.",
+      ],
+      photos: [
+        { src: "/images/certificates/full/studec-korea.webp", alt: "Studec South Korea classes certificate" },
+        { src: "/images/certificates/full/studec-japan.webp", alt: "Studec Japan classes certificate" },
+        { src: "/images/certificates/full/studec-ireland.webp", alt: "Studec Ireland classes certificate" },
+        { src: "/images/certificates/full/studec-germany.webp", alt: "Studec Germany classes certificate" },
+      ],
     },
     {
-      id: 5,
-      featured: true,
-      title: "ALSA International Moot Court",
-      category: "Top 5 Best Memorials, Seoul, 2022",
-      technologies: "International investment arbitration, memorials, oral advocacy",
-      image: "/images/work/aimcc.webp",
-      description:
-        "Researched international investment arbitration in a team of 5, drafted the Claimant memoranda, and delivered oral advocacy before the tribunal.",
+      title: "Delegate of Asia Youth International Model United Nations (AYIMUN) 2022",
+      period: "Jan - Aug 2021",
+      location: "Online",
+      points: [
+        "Advocated for Kenya as UNWTO delegate to advance sustainable, inclusive tourism policies and issues;",
+        "Partnered with 35 nations’ representatives to develop a draft resolution on tourism-focused solutions;",
+        "Negotiated resolution terms through moderated caucus and unmoderated caucus, speeches, votes, and gained majority backing in mock UN forums.",
+      ],
+      photos: [
+        { src: "/images/experience/ayimun-1.webp", alt: "UNWTO committee in the virtual conference" },
+        { src: "/images/certificates/full/ayimun.webp", alt: "Delegate certificate, AYIMUN" },
+      ],
     },
     {
-      id: 6,
-      featured: true,
-      title: "Asia World Model UN 2024",
-      category: "UNHRC Delegate, Bangkok, 2024",
-      technologies: "Human rights, diplomacy, resolution drafting",
-      image: "/images/work/awmun24.webp",
-      description:
-        "Represented Indonesia at UNHRC, worked with delegations from 36 countries on a draft resolution, and built majority support through caucuses, speeches, and voting.",
+      title: "Delegate of Asia World Model United Nations (AWMUN) 2021",
+      period: "Apr - Jun 2021",
+      location: "Online",
+      points: [
+        "Represented Iran in mock UNODC forums on illicit drug, transnational crime, and terrorism issues;",
+        "Teamed up with representatives from 35 countries’ delegations to draft tourism resolutions and resolve the issues;",
+        "Executed resolution negotiations through moderated caucus and unmoderated caucus, speeches, and votes.",
+      ],
+      photos: [
+        { src: "/images/certificates/full/awmun21.webp", alt: "Delegate certificate, AWMUN 2021" },
+        { src: "/images/experience/awmun21-2.webp", alt: "UNODC committee session and draft resolution" },
+      ],
+    },
+  ] as Entry[],
+  internships: [
+    {
+      title: "CNN Indonesia – RACI Legal Internship",
+      period: "Aug 2026 - Present",
+      location: "Jakarta, Indonesia",
+      points: [
+        "Managed Legal RACI tracking, weekly reporting, and legal clearance to support the department’s workflow and ensure completeness of legal requests.",
+        "Assisted in drafting, reviewing, and administering contracts, including event agreements, daily contracts, journalist/contributor agreements, and freelancer/project-based engagements.",
+        "Drafted and reviewed international media agreements, including agreements between CNN Indonesia and an Australian media company.",
+        "Conducted legal research on trademark infringement claims and developed potential legal arguments and defenses for CNN Indonesia.",
+        "Assisted in copyright enforcement and notice-and-takedown actions concerning unauthorized use and re-uploading of CNN Indonesia content.",
+        "Conducted contractual legal research and risk analysis on intellectual property, indemnity, liability, force majeure, termination, confidentiality, and dispute resolution provisions.",
+        "Participated in legal case discussions and supported the analysis of legal issues arising from CNN Indonesia’s business and media operations.",
+        "Supported the Legal team in contract administration, legal documentation, and day-to-day legal matters across editorial, event, media, and corporate activities.",
+      ],
+      photos: [
+        { src: "/images/internship/cnn-1.webp", alt: "The CNN Indonesia newsroom" },
+        { src: "/images/internship/cnn-2.webp", alt: "At the Transmedia office lobby", position: "50% 60%" },
+      ],
     },
     {
-      id: 7,
-      featured: true,
-      title: "Asian Journal of Legal Studies",
-      category: "Published Author, Vol. 10, 2022",
-      technologies: "Privacy and data protection in Indonesia, human rights",
-      image: "/images/work/ajls.webp",
-      description:
-        'Published "The Urgency of Privacy and Data Protection in Indonesia from the Perspective of Human Rights" with ALSA International.',
+      title: "Criminal Investigation Agency (Reskrim) Polresta Malang Kota",
+      period: "Apr - Jun 2022",
+      location: "Malang, Indonesia",
+      points: [
+        "Assisted in preparing Police Investigation Report, witness summons letter, and assignment order, contributing to delegating case files to the Public Prosecution Service;",
+        "Organized and managed case files through filling out the case file checklist to improve administrative efficiency;",
+        "Assisted with legal research and case discussions for crime resolution, including murder, fraud, and motorcycle theft.",
+      ],
+      photos: [
+        { src: "/images/internship/polresta-1.webp", alt: "With the Reskrim team at Polresta Malang Kota", position: "50% 65%" },
+        { src: "/images/internship/polresta-2.webp", alt: "Case files being prepared", position: "50% 55%" },
+        { src: "/images/internship/polresta-3.webp", alt: "A case discussion, with faces blurred" },
+      ],
+    },
+  ] as Entry[],
+  organizations: [
+    {
+      title: "Speaker on Organizing, Leadership, and Management of ALSA (OLMA) 2024",
+      period: "Oct 2024",
+      location: "Malang, Indonesia",
+      points: [
+        "Delivered ALSA International Moot Court Competition (AIMCC) presentations;",
+        "Facilitated a discussion to share insights on effective moot court techniques.",
+      ],
+      photos: [{ src: "/images/organization/olma.webp", alt: "Speaking at OLMA ALSA LC UB 2024" }],
     },
     {
-      id: 8,
-      featured: false,
-      title: "Pekan Hukum Pidana",
-      category: "National Legal Opinion, Top 8, 2023",
-      technologies: "Asset forfeiture, money laundering, corruption",
-      image: "/images/work/legal-opinion.webp",
-      description:
-        "Researched asset forfeiture in money laundering from corruption with a team of 3, focused on restoring state finances in Indonesia.",
+      title: "Asian Law Students Association (ALSA) International Video Conference Moderator",
+      period: "Oct 2022",
+      location: "Online",
+      points: [
+        "Moderated discussions on legal topics among international participants based on plagiarism issues;",
+        "Managed Q&A sessions and coordinated participant interactions to encourage diverse perspectives in cross-cultural legal discussions.",
+      ],
+      photos: [{ src: "/images/organization/moderator.webp", alt: "Moderating the international video conference" }],
     },
     {
-      id: 9,
-      featured: false,
-      title: "BABSEACLE Mock CLE Hearing",
-      category: "Asia Virtual Workshop, Jan 2023",
-      technologies: "Evidence exclusion, fair trial rights, oral advocacy",
-      image: "/images/work/babseacle.webp",
-      description:
-        "Joined an international virtual courtroom simulation and presented evidence-based arguments to Clinical Legal Education standards.",
+      title: "Person in Charge of Asian Law Students Association (ALSA) Bond Fasting",
+      period: "May - Jun 2022",
+      location: "Malang, Indonesia",
+      points: [
+        "Directed 5 cross-functional teams on planning, coordination, and execution, ensuring efficient teamwork and on-time project delivery;",
+        "Led logistics, funding, and permitting, and monitored the progress of each task;",
+        "Increased 73 participants and partnered with East Java ALSA through effective promotion and event promotion.",
+      ],
+      photos: [{ src: "/images/organization/bondfesting.webp", alt: "ALSA Bond Fasting participants" }],
     },
-    {
-      id: 10,
-      featured: false,
-      title: "ALSA Conference Singapore",
-      category: "Best Chamber A, Oct 2021 - Jan 2022",
-      technologies: "Access to justice, policy recommendations, FGDs",
-      image: "/images/work/alsa-conference.webp",
-      description:
-        "Worked with delegates from 17 countries in focus group discussions, using research and oral advocacy to develop policy recommendations.",
-    },
-    {
-      id: 11,
-      featured: false,
-      title: "Studec International Exchange",
-      category: "Asia-Europe Virtual Program, 2021",
-      technologies: "Ireland, South Korea, Japan, Germany",
-      image: "/images/work/studec.webp",
-      description:
-        "Completed academic and cultural classes across four countries, working on group projects with international peers.",
-    },
-    {
-      id: 12,
-      featured: false,
-      title: "Asia Youth International MUN",
-      category: "UNWTO Delegate, Nov 2021",
-      technologies: "Sustainable tourism, negotiation, resolution drafting",
-      image: "/images/work/ayimun.webp",
-      description:
-        "Advocated for Kenya on sustainable and inclusive tourism and partnered with 35 nations' representatives on a draft resolution.",
-    },
-    {
-      id: 13,
-      featured: false,
-      title: "Asia World Model UN 2021",
-      category: "UNODC Delegate, Aug 2021",
-      technologies: "Illicit drugs, transnational crime, terrorism",
-      image: "/images/work/awmun21.webp",
-      description:
-        "Represented Iran at UNODC and negotiated a draft resolution with delegates from 35 countries through caucuses, speeches, and votes.",
-    },
-  ],
-  awards: [
-    { year: "2025", title: "Outstanding Student", detail: "Competition winner, Faculty of Law, Brawijaya University" },
-    { year: "2024", title: "Outstanding Student", detail: "Competition winner, Faculty of Law, Brawijaya University" },
-    { year: "2024", title: "1st Winner", detail: "National Moot Court Competition Piala Tjokorda Raka Dherana VIII" },
-    { year: "2024", title: "Best Witness and Jurist", detail: "National Moot Court Competition Piala Tjokorda Raka Dherana VIII" },
-    { year: "2023", title: "1st Winner", detail: "National Moot Court Competition Piala Abdul Kahar Mudzakkir X" },
-    { year: "2023", title: "Best Witness and Jurist", detail: "National Moot Court Competition Piala Abdul Kahar Mudzakkir X" },
-    { year: "2023", title: "Top 8", detail: "National Legal Opinion Competition Pekan Hukum Pidana" },
-    { year: "2022", title: "Top 5 Best Memorials", detail: "ALSA International Moot Court Competition, Korea" },
-    { year: "2022", title: "Best Chamber A", detail: "ALSA Conference Singapore" },
-    { year: "2022", title: "Selected Author", detail: "Asian Journal of Legal Studies Vol. 10, ALSA International" },
-  ],
+  ] as Entry[],
+  achievements: {
+    items: [
+      { highlight: "Outstanding student", detail: "of competition Winner in Terms of 2025, Faculty of Law, University Brawijaya" },
+      { highlight: "Outstanding student", detail: "of competition Winner in Terms of 2024, Faculty of Law, University Brawijaya" },
+      { highlight: "1st Winner", detail: "of the National Moot Court Competition Piala Tjokorda Raka Dherana VIII" },
+      { highlight: "Best Witness and Jurist", detail: "of the National Moot Court Competition Piala Tjokorda Raka Dherana VIII" },
+      { highlight: "1st Winner", detail: "of the National Moot Court Competition Piala Abdul Kahar Mudzakkir X" },
+      { highlight: "Best Witness and Jurist", detail: "of the National Moot Court Competition Piala Abdul Kahar Mudzakkir X" },
+      { highlight: "Best Chamber", detail: "A ALSA Conference (AC) Singapore" },
+      { highlight: "Author Selected", detail: "Asian Journal of Legal Studies (AJLS) Vol. 10 of ALSA International" },
+      { highlight: "Top 5th", detail: "Best Memorials of ALSA International Moot Court Competition (AIMCC) Korea" },
+      { highlight: "Top 8th", detail: "National Legal Opinion Competition Pekan Hukum Pidana" },
+      { highlight: "Microsoft Office Desktop Application", detail: "– excellent grade" },
+    ],
+    photos: [
+      { src: "/images/achievement/akm.webp", alt: "On stage at NMCC Abdul Kahar Mudzakkir X" },
+      { src: "/images/achievement/tjokorda.webp", alt: "Team with the 1st winner banner at Piala Tjokorda Raka Dherana VIII" },
+      { src: "/images/achievement/munir.webp", alt: "Award ceremony in the Munir Human Rights Museum ballroom" },
+    ] as Photo[],
+  },
   certificates: [
     { image: "outstanding-2025", alt: "Certificate of appreciation for student achievement, 2025" },
-    { image: "tjokorda-winner", alt: "1st Winner certificate, Piala Tjokorda Raka Dherana VIII" },
-    { image: "akm-winner", alt: "1st Winner certificate, Piala Abdul Kahar Mudzakkir X" },
-    { image: "ajls", alt: "Certificate of Publication, Asian Journal of Legal Studies" },
-    { image: "alsa-conference", alt: "Best Group certificate, ALSA Conference Singapore" },
-    { image: "microsoft-office", alt: "Microsoft Office Desktop Application certificate" },
-    { image: "ayimun", alt: "Delegate certificate, Asia Youth International Model United Nations" },
-    { image: "studec-korea", alt: "Studec South Korea classes certificate" },
-    { image: "studec-japan", alt: "Studec Japan classes certificate" },
     { image: "outstanding-2024", alt: "Certificate of appreciation for student achievement, 2024" },
+    { image: "tjokorda-winner", alt: "1st Winner certificate, Piala Tjokorda Raka Dherana VIII" },
     { image: "tjokorda-best", alt: "Best Witness and Expert certificate, Piala Tjokorda Raka Dherana VIII" },
     { image: "akm-best", alt: "Best Witness and Expert certificate, Piala Abdul Kahar Mudzakkir X" },
+    { image: "akm-winner", alt: "1st Winner certificate, Piala Abdul Kahar Mudzakkir X" },
+    { image: "alsa-conference", alt: "Best Group certificate, ALSA Conference Singapore" },
+    { image: "ajls", alt: "Certificate of Publication, Asian Journal of Legal Studies" },
+    { image: "microsoft-office", alt: "Microsoft Office Desktop Application certificate" },
+    { image: "pekan-hukum-pidana", alt: "Participant certificate, National Legal Opinion Competition Pekan Hukum Pidana" },
+    { image: "awmun24", alt: "Receiving the delegate certificate at Asia World Model United Nations 2024" },
+    { image: "ayimun", alt: "Delegate certificate, Asia Youth International Model United Nations" },
     { image: "awmun21", alt: "Delegate certificate, Asia World Model United Nations 2021" },
-    { image: "studec-ireland", alt: "Studec Ireland classes certificate" },
     { image: "studec-germany", alt: "Studec Germany classes certificate" },
+    { image: "studec-korea", alt: "Studec South Korea classes certificate" },
+    { image: "studec-japan", alt: "Studec Japan classes certificate" },
+    { image: "studec-ireland", alt: "Studec Ireland classes certificate" },
   ],
   contact: {
+    phone: "+62-822-7114-6002",
     email: "trinurwidyaningrum5@gmail.com",
-    linkedin: "https://www.linkedin.com/in/trinurwidiyaningrum",
+    linkedin,
+    linkedinLabel: "linkedin.com/in/trinurwidiyaningrum",
     instagram: "https://www.instagram.com/widyyr",
-  },
-  skills: {
-    research: {
-      title: "LEGAL RESEARCH",
-      description: "Research, drafting, and case analysis",
-      details:
-        "Turning statutes and case law into clear opinions, contracts, and court documents.",
-      tools: [
-        "Legal Research",
-        "Legal Writing",
-        "Legal Drafting",
-        "Legal Opinions",
-        "Contract Review",
-        "Analytical Thinking",
-        "Microsoft Office",
-      ],
-    },
-    advocacy: {
-      title: "ADVOCACY",
-      description: "Moot court, diplomacy, and leadership",
-      details:
-        "Arguing in moot courts and arbitration, negotiating in Model UN forums, and leading event teams.",
-      tools: [
-        "Mooting",
-        "Oral Advocacy",
-        "Arbitration",
-        "Diplomacy",
-        "Public Speaking",
-        "Project Coordination",
-      ],
-    },
+    instagramLabel: "Widyyr",
+    address: "Jalan Nusantara No. 56, Bandar Lampung",
   },
 };

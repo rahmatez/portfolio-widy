@@ -1,33 +1,27 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import About from "./About";
+import Achievement from "./Achievement";
 import Awards from "./Awards";
-import CallToAction from "./CallToAction";
-import Career from "./Career";
 import Contact from "./Contact";
 import Cursor from "./Cursor";
-import HeroPortrait from "./HeroPortrait";
+import Education from "./Education";
+import Experience from "./Experience";
+import Internship from "./Internship";
 import Landing from "./Landing";
 import Navbar from "./Navbar";
+import Organization from "./Organization";
+import Skills from "./Skills";
 import SocialIcons from "./SocialIcons";
-import WhatIDo from "./WhatIDo";
-import Work from "./Work";
-import { setAllTimeline } from "./utils/GsapScroll";
+import { setScrollFX } from "./utils/scrollFX";
 import setSplitText from "./utils/splitText";
 
+// Sections follow the order of the Canva portfolio.
 const MainContainer = () => {
-  const [isDesktopView, setIsDesktopView] = useState<boolean>(
-    window.innerWidth > 1024
-  );
-
   useEffect(() => {
-    const resizeHandler = () => {
-      setSplitText();
-      setIsDesktopView(window.innerWidth > 1024);
-    };
-    resizeHandler();
-    window.addEventListener("resize", resizeHandler);
+    setSplitText();
+    window.addEventListener("resize", setSplitText);
 
     // Line splitting depends on the final font metrics.
     let active = true;
@@ -39,13 +33,19 @@ const MainContainer = () => {
 
     return () => {
       active = false;
-      window.removeEventListener("resize", resizeHandler);
+      window.removeEventListener("resize", setSplitText);
     };
   }, []);
 
   useEffect(() => {
-    const context = gsap.context(setAllTimeline);
-    return () => context.revert();
+    const context = gsap.context(setScrollFX);
+    // Lazy images change the page height as they load.
+    const refresh = () => ScrollTrigger.refresh();
+    window.addEventListener("load", refresh);
+    return () => {
+      window.removeEventListener("load", refresh);
+      context.revert();
+    };
   }, []);
 
   return (
@@ -53,17 +53,16 @@ const MainContainer = () => {
       <Cursor />
       <Navbar />
       <SocialIcons />
-      {isDesktopView && <HeroPortrait />}
-      <div className="container-main">
-        <Landing />
-        <About />
-        <WhatIDo />
-        <Career />
-        <Work />
-        <Awards />
-        <CallToAction />
-        <Contact />
-      </div>
+      <Landing />
+      <About />
+      <Education />
+      <Skills />
+      <Experience />
+      <Internship />
+      <Organization />
+      <Achievement />
+      <Awards />
+      <Contact />
     </div>
   );
 };

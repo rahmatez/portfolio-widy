@@ -1,35 +1,67 @@
 .about-section {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   align-items: center;
-  justify-content: left;
-  place-items: center;
-  position: relative;
-  opacity: 1;
-  height: auto;
-  width: var(--cWidth);
+  gap: 60px;
   margin: auto;
+  padding: 140px 0 100px;
 }
-.about-me {
-  padding: 40px 0px;
-  padding-bottom: 0;
+
+.about-portrait {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.about-portrait img {
+  position: relative;
+  z-index: 1;
+  display: block;
   width: 100%;
-  max-width: calc(100% - 15px);
+  max-width: 440px;
+  height: auto;
+  filter: drop-shadow(0 0 2px var(--portraitRim));
+  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
 }
+
+.about-portrait-glow {
+  position: absolute;
+  left: 50%;
+  top: 8%;
+  width: 110%;
+  height: 80%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    var(--glowStrong),
+    var(--glowSoft) 55%,
+    transparent 100%
+  );
+  filter: blur(30px);
+}
+
 .about-me h3 {
+  margin: 0 0 12px;
   font-size: 18px;
   text-transform: uppercase;
-  letter-spacing: 4px;
+  letter-spacing: 6px;
   font-weight: 400;
   color: var(--accentColor);
-  margin-bottom: 15px;
+}
+
+.about-heading {
+  margin-bottom: 28px;
+  font-size: clamp(38px, 4.2vw, 72px);
 }
 
 .about-me p {
+  margin: 0;
   font-size: 20px;
-  font-weight: 600;
-  line-height: 26px;
-  letter-spacing: 0.5px;
-  word-spacing: 2px;
+  font-weight: 500;
+  line-height: 1.6;
 }
 
 .about-me .split-word {
@@ -41,61 +73,18 @@
   display: block;
 }
 
-@media only screen and (min-width: 600px) {
+@media only screen and (max-width: 900px) {
   .about-section {
-    justify-content: center;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 90px 0 60px;
   }
-  .about-me {
-    width: 500px;
+
+  .about-portrait img {
+    max-width: 300px;
   }
-  .about-me h3 {
-    font-size: 22px;
-    letter-spacing: 6px;
-  }
+
   .about-me p {
-    font-size: 28px;
-    line-height: 32px;
-  }
-}
-@media only screen and (min-width: 768px) {
-  .about-me {
-    width: 500px;
-    max-width: calc(100% - 70px);
-    transform: translateY(0%);
-  }
-  .about-me h3 {
-    font-size: 25px;
-    letter-spacing: 7px;
-  }
-  .about-me p {
-    font-size: 33px;
-    line-height: 36px;
-  }
-  .about-section {
-    opacity: 1;
-  }
-}
-@media only screen and (min-width: 1025px) {
-  .about-section {
-    width: var(--cWidth);
-    justify-content: right;
-    max-width: 1920px;
-    height: var(--vh);
-    padding: 0px;
-    opacity: 1;
-  }
-  .about-me {
-    padding: 0px;
-    width: 50%;
-  }
-  .about-me p {
-    font-size: 1.9vw;
-    line-height: 2.3vw;
-  }
-}
-@media only screen and (min-width: 1950px) {
-  .about-me p {
-    font-size: 2.5rem;
-    line-height: 2.7rem;
+    font-size: 17px;
   }
 }

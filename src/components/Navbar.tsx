@@ -1,19 +1,24 @@
 import { useEffect } from "react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import HoverLinks from "./HoverLinks";
 import ThemeToggle from "./ThemeToggle";
-import { gsap } from "gsap";
 import Lenis from "lenis";
 import "./styles/Navbar.css";
 import { config } from "../config";
 
-gsap.registerPlugin(ScrollTrigger);
 export let lenis: Lenis | null = null;
+
+const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  if (window.innerWidth <= 1024 || !lenis) return;
+  const section = e.currentTarget.getAttribute("data-href");
+  const target = section && document.querySelector<HTMLElement>(section);
+  if (!target) return;
+  e.preventDefault();
+  lenis.scrollTo(target, { offset: 0, duration: 1.5 });
+};
 
 const Navbar = () => {
   useEffect(() => {
-    // Initialize Lenis smooth scroll
-    lenis = new Lenis({
+    const instance = new Lenis({
       duration: 1.7,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: "vertical",
@@ -23,48 +28,27 @@ const Navbar = () => {
       touchMultiplier: 2,
       infinite: false,
     });
+    lenis = instance;
 
-    // Start paused
-    lenis.stop();
+    // Paused until the intro animation starts it.
+    instance.stop();
 
-    // Handle smooth scroll animation frame
-    function raf(time: number) {
-      lenis?.raf(time);
-      requestAnimationFrame(raf);
-    }
-    requestAnimationFrame(raf);
-
-    // Handle navigation links
-    const links = document.querySelectorAll(".header ul a");
-    links.forEach((elem) => {
-      const element = elem as HTMLAnchorElement;
-      element.addEventListener("click", (e) => {
-        if (window.innerWidth > 1024) {
-          e.preventDefault();
-          const elem = e.currentTarget as HTMLAnchorElement;
-          const section = elem.getAttribute("data-href");
-          if (section && lenis) {
-            const target = document.querySelector(section) as HTMLElement;
-            if (target) {
-              lenis.scrollTo(target, {
-                offset: 0,
-                duration: 1.5,
-              });
-            }
-          }
-        }
-      });
+    let frame = requestAnimationFrame(function raf(time: number) {
+      instance.raf(time);
+      frame = requestAnimationFrame(raf);
     });
 
-    // Handle resize
-    window.addEventListener("resize", () => {
-      lenis?.resize();
-    });
+    const onResize = () => instance.resize();
+    window.addEventListener("resize", onResize);
 
     return () => {
-      lenis?.destroy();
+      cancelAnimationFrame(frame);
+      window.removeEventListener("resize", onResize);
+      instance.destroy();
+      if (lenis === instance) lenis = null;
     };
   }, []);
+
   return (
     <>
       <div className="header">
@@ -80,17 +64,17 @@ const Navbar = () => {
         </a>
         <ul>
           <li>
-            <a data-href="#about" href="#about">
+            <a data-href="#about" href="#about" onClick={handleNavClick}>
               <HoverLinks text="ABOUT" />
             </a>
           </li>
           <li>
-            <a data-href="#work" href="#work">
+            <a data-href="#experience" href="#experience" onClick={handleNavClick}>
               <HoverLinks text="EXPERIENCE" />
             </a>
           </li>
           <li>
-            <a data-href="#contact" href="#contact">
+            <a data-href="#contact" href="#contact" onClick={handleNavClick}>
               <HoverLinks text="CONTACT" />
             </a>
           </li>

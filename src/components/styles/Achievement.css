@@ -1,0 +1,120 @@
+.achievement-section {
+  margin: auto;
+  padding: 120px 0 120px;
+}
+
+.achievement-heading {
+  text-align: center;
+  font-size: clamp(56px, 10vw, 170px);
+  margin-bottom: -0.32em;
+  position: relative;
+  z-index: 0;
+}
+
+/* Photos framed as phones, as on the Canva achievement slide. */
+.achievement-phones {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4%;
+  margin-bottom: 80px;
+}
+
+.achievement-phone {
+  position: relative;
+  width: 24%;
+  max-width: 240px;
+  aspect-ratio: 9 / 19;
+  padding: 12px;
+  border: none;
+  border-radius: 44px;
+  background: #1c1c1e;
+  box-shadow: 0 0 0 2px #3a3a3c, 0 30px 60px rgba(26, 10, 7, 0.3);
+  cursor: zoom-in;
+}
+
+.achievement-phone:nth-child(2) {
+  width: 27%;
+  max-width: 270px;
+}
+
+.achievement-phone img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 33px;
+}
+
+.achievement-notch {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  z-index: 1;
+  width: 34%;
+  height: 22px;
+  transform: translateX(-50%);
+  border-radius: 20px;
+  background: #1c1c1e;
+}
+
+.achievement-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--lineSolid);
+}
+
+.achievement-row {
+  padding: 18px 0;
+  font-size: 18px;
+  line-height: 1.5;
+  border-bottom: 1px solid var(--lineSolid);
+  transition: padding 0.3s ease, background-color 0.3s ease;
+}
+
+.achievement-row:hover {
+  padding-left: 16px;
+  background-color: var(--softBg);
+}
+
+.achievement-row strong {
+  font-weight: 700;
+  color: var(--accentColor);
+}
+
+@media only screen and (max-width: 700px) {
+  .achievement-section {
+    padding: 80px 0;
+  }
+
+  .achievement-phones {
+    gap: 3%;
+    margin-bottom: 50px;
+  }
+
+  .achievement-phone {
+    width: 31%;
+    padding: 6px;
+    border-radius: 22px;
+  }
+
+  .achievement-phone:nth-child(2) {
+    width: 33%;
+  }
+
+  .achievement-phone img {
+    border-radius: 17px;
+  }
+
+  .achievement-notch {
+    top: 10px;
+    height: 10px;
+  }
+
+  .achievement-row {
+    font-size: 15px;
+  }
+}

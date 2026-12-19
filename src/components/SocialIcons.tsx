@@ -2,7 +2,6 @@ import { FaInstagram, FaLinkedinIn, FaRegEnvelope } from "react-icons/fa6";
 import "./styles/SocialIcons.css";
 import { TbNotes } from "react-icons/tb";
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
 import HoverLinks from "./HoverLinks";
 import { config } from "../config";
 
@@ -86,12 +85,12 @@ const SocialIcons = () => {
           </a>
         </span>
       </div>
-      <Link className="resume-button" to="/experience">
-        <HoverLinks text="ALL EXPERIENCE" />
+      <a className="resume-button" href="#experience">
+        <HoverLinks text="EXPERIENCES" />
         <span>
           <TbNotes />
         </span>
-      </Link>
+      </a>
     </div>
   );
 };

@@ -1,12 +1,38 @@
-import "./styles/Landing.css";
+import { useEffect } from "react";
+import { MdArrowOutward } from "react-icons/md";
+import { useLoading } from "../context/loadingContext";
 import { config } from "../config";
+import { setProgress } from "./utils/loadingProgress";
+import "./styles/Landing.css";
 
 const Landing = () => {
-  const [firstLine, secondLine] = config.developer.nameLines;
-  const [role, alternateRole] = config.developer.roles;
+  const { setLoading } = useLoading();
+  const { fullName, nameLines, role, tagline, cover, bio } = config.developer;
+  const [firstLine, secondLine] = nameLines;
+
+  // The desktop loader finishes once the cover photo is ready to paint.
+  useEffect(() => {
+    let active = true;
+    const progress = setProgress(setLoading);
+    const image = new Image();
+    image.src = cover;
+    const finish = () => {
+      if (active) progress.loaded();
+    };
+    image.decode().then(finish, finish);
+    return () => {
+      active = false;
+      progress.stop();
+    };
+  }, [setLoading, cover]);
 
   return (
-    <div className="landing-section" id="landingDiv">
+    <section className="landing-section" id="landingDiv">
+      <div className="landing-photo">
+        <img src={cover} alt={fullName} decoding="async" />
+      </div>
+      <div className="landing-shade" aria-hidden="true"></div>
+
       <div className="landing-container">
         <div className="landing-intro">
           <h2>Hello! I'm</h2>
@@ -15,27 +41,26 @@ const Landing = () => {
             <span className="name-line">{secondLine.toUpperCase()}</span>
           </h1>
         </div>
+
         <div className="landing-info">
-          <h3>A</h3>
-          <h2 className="landing-info-h2">
-            <div className="landing-h2-1">{role.top}</div>
-            <div className="landing-h2-2">{alternateRole.top}</div>
-          </h2>
-          <h2>
-            <div className="landing-h2-info">{role.bottom}</div>
-            <div className="landing-h2-info-1">{alternateRole.bottom}</div>
-          </h2>
-        </div>
-        <div className="mobile-photo">
-          <img
-            src={config.developer.portrait}
-            alt={config.developer.fullName}
-            loading="eager"
-            decoding="async"
-          />
+          <h3 className="landing-role">
+            <span className="landing-role-a">A</span>{" "}
+            <span className="landing-role-text">{role}</span>
+          </h3>
+          <p className="landing-tagline landing-fade">{tagline}</p>
+          <a
+            className="landing-link landing-fade"
+            href={config.contact.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor="disable"
+          >
+            {config.contact.linkedinLabel} <MdArrowOutward />
+          </a>
+          <p className="landing-bio landing-fade">{bio}</p>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 
