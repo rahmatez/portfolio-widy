@@ -35,7 +35,7 @@ const Landing = () => {
 
       <div className="landing-container">
         <div className="landing-intro">
-          <h2>Hello! I'm</h2>
+          <p className="landing-hello">Hello! I'm</p>
           <h1>
             <span className="name-line">{firstLine.toUpperCase()}</span>
             <span className="name-line">{secondLine.toUpperCase()}</span>
@@ -43,10 +43,10 @@ const Landing = () => {
         </div>
 
         <div className="landing-info">
-          <h3 className="landing-role">
+          <p className="landing-role">
             <span className="landing-role-a">A</span>{" "}
             <span className="landing-role-text">{role}</span>
-          </h3>
+          </p>
           <p className="landing-tagline landing-fade">{tagline}</p>
           <a
             className="landing-link landing-fade"

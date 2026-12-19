@@ -8,7 +8,7 @@ export function initialFX() {
   document.getElementsByTagName("main")[0].classList.add("main-active");
 
   const selectors = [
-    ".landing-intro h2",
+    ".landing-hello",
     ".landing-intro h1 .name-line",
     ".landing-role-text",
   ];

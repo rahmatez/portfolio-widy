@@ -28,7 +28,7 @@ const Gallery = ({ photos, className = "" }: Props) => {
           >
             <img
               src={photo.src}
-              alt=""
+              alt={photo.alt}
               loading="lazy"
               decoding="async"
               style={photo.position ? { objectPosition: photo.position } : undefined}

@@ -10,7 +10,10 @@ const THEME_COLORS: Record<Theme, string> = {
 };
 
 const readTheme = (): Theme =>
-  document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+  typeof document !== "undefined" &&
+  document.documentElement.dataset.theme === "dark"
+    ? "dark"
+    : "light";
 
 const ThemeToggle = () => {
   const [theme, setTheme] = useState<Theme>(readTheme);

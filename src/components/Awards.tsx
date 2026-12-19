@@ -31,7 +31,7 @@ const Awards = () => {
               onClick={() => setActive(index)}
               aria-label={`View certificate: ${certificate.alt}`}
             >
-              <img src={certificate.src} alt="" decoding="async" />
+              <img src={certificate.src} alt={certificate.alt} decoding="async" />
             </button>
           ))}
         </Marquee>

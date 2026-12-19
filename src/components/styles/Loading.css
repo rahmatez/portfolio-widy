@@ -361,3 +361,11 @@
     font-size: 18px;
   }
 }
+
+/* The prerendered HTML always contains the loader; it only runs on desktop. */
+@media only screen and (max-width: 1024px) {
+  .loading-header,
+  .loading-screen {
+    display: none;
+  }
+}
