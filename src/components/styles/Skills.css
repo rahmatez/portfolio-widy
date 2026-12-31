@@ -111,7 +111,7 @@
   aspect-ratio: 4 / 5;
   object-fit: cover;
   /* Keep the row of flags in frame. */
-  object-position: 50% 80%;
+  object-position: 35% 80%;
   border-radius: 4px;
 }
 

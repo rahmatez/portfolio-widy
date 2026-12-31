@@ -208,7 +208,7 @@ export const config = {
       ],
       photos: [
         { src: "/images/experience/alsa-conference-1.webp", alt: "Delegates in the virtual conference" },
-        { src: "/images/experience/alsa-conference-2.webp", alt: "With a fellow delegate", position: "50% 55%" },
+        { src: "/images/experience/alsa-conference-2.webp", alt: "With a fellow delegate", position: "50% 70%" },
         { src: "/images/experience/alsa-conference-3.webp", alt: "ALSA Indonesia announcement of the ALSA Conference delegates", position: "50% 30%" },
       ],
     },
