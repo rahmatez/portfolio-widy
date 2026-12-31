@@ -48,7 +48,7 @@ export const config = {
     gpaNote: "Very satisfactory",
     photo: {
       src: "/images/education/graduation.webp",
-      alt: "Tri Nur Widiya Ningrum at her graduation, holding her thesis",
+      alt: "Tri Nur Widiya Ningrum at her graduation in front of the Faculty of Law sign",
     },
     campusPhoto: {
       src: "/images/education/campus.webp",
@@ -97,6 +97,7 @@ export const config = {
       ],
       photos: [
         { src: "/images/experience/tjokorda-1.webp", alt: "Brawijaya University team with the 1st winner banner", position: "50% 62%" },
+        { src: "/images/experience/tjokorda-4.webp", alt: "With the 1st winner and Best Witness and Jurist trophies", position: "50% 55%" },
         { src: "/images/experience/tjokorda-2.webp", alt: "Holding the Best Witness and Jurist trophy", position: "50% 40%" },
         { src: "/images/experience/tjokorda-3.webp", alt: "Judges' bench during the moot court trial" },
       ],
@@ -126,9 +127,8 @@ export const config = {
         "Strengthening my legal reasoning and analytical skills through constructive feedback on interpreting statutes, case law, and legal principles.",
       ],
       photos: [
-        { src: "/images/experience/legal-opinion-1.webp", alt: "Competition score table", position: "50% 30%" },
         { src: "/images/experience/legal-opinion-2.webp", alt: "Cover of the submitted legal opinion", position: "50% 20%" },
-        { src: "/images/certificates/full/pekan-hukum-pidana.webp", alt: "Participant certificate, Pekan Hukum Pidana" },
+        { src: "/images/experience/legal-opinion-1.webp", alt: "Competition score table", position: "50% 30%" },
       ],
     },
     {
@@ -183,7 +183,6 @@ export const config = {
         "Published an article with the theme “The urgency of Privacy and Data Protection in Indonesia from the Perspective of Human Rights”.",
       ],
       photos: [
-        { src: "/images/certificates/full/ajls.webp", alt: "Certificate of Publication, Asian Journal of Legal Studies" },
         { src: "/images/experience/ajls-2.webp", alt: "Cover of the Asian Journal of Legal Studies Vol. 10" },
         { src: "/images/experience/ajls-3.webp", alt: "Table of contents listing the article", position: "50% 0%" },
       ],
@@ -200,7 +199,7 @@ export const config = {
       photos: [
         { src: "/images/experience/alsa-conference-1.webp", alt: "Delegates in the virtual conference" },
         { src: "/images/experience/alsa-conference-2.webp", alt: "With a fellow delegate", position: "50% 55%" },
-        { src: "/images/experience/alsa-conference-3.webp", alt: "Group A4 presentation on access to justice", position: "50% 30%" },
+        { src: "/images/experience/alsa-conference-3.webp", alt: "ALSA Indonesia announcement of the ALSA Conference delegates", position: "50% 30%" },
       ],
     },
     {
@@ -229,7 +228,6 @@ export const config = {
       ],
       photos: [
         { src: "/images/experience/ayimun-1.webp", alt: "UNWTO committee in the virtual conference" },
-        { src: "/images/certificates/full/ayimun.webp", alt: "Delegate certificate, AYIMUN" },
       ],
     },
     {
@@ -242,8 +240,7 @@ export const config = {
         "Executed resolution negotiations through moderated caucus and unmoderated caucus, speeches, and votes.",
       ],
       photos: [
-        { src: "/images/certificates/full/awmun21.webp", alt: "Delegate certificate, AWMUN 2021" },
-        { src: "/images/experience/awmun21-2.webp", alt: "UNODC committee session and draft resolution" },
+        { src: "/images/experience/awmun21-2.webp", alt: "Delegates in the virtual UNODC committee session" },
       ],
     },
   ] as Entry[],
@@ -345,7 +342,7 @@ export const config = {
     { image: "ajls", group: "awards", alt: "Certificate of Publication, Asian Journal of Legal Studies" },
     { image: "microsoft-office", group: "courses", alt: "Microsoft Office Desktop Application certificate" },
     { image: "pekan-hukum-pidana", group: "delegate", alt: "Participant certificate, National Legal Opinion Competition Pekan Hukum Pidana" },
-    { image: "awmun24", group: "delegate", alt: "Receiving the delegate certificate at Asia World Model United Nations 2024" },
+    { image: "awmun24", group: "delegate", alt: "Delegate certificate, Asia World Model United Nations 2024" },
     { image: "ayimun", group: "delegate", alt: "Delegate certificate, Asia Youth International Model United Nations" },
     { image: "awmun21", group: "delegate", alt: "Delegate certificate, Asia World Model United Nations 2021" },
     { image: "studec-germany", group: "courses", alt: "Studec Germany classes certificate" },

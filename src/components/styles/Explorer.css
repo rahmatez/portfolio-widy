@@ -202,25 +202,44 @@
   padding: 34px 0 20px;
 }
 
-/* Photos sit in one compact row so the whole entry fits on screen.
+/* The collage follows the photo count, as on the Canva slides.
    :nth-child(n) outranks the shared ".gallery-3 :first-child" rule. */
-.xp--index .xp-gallery {
-  grid-template-columns: none;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-}
-
 .xp--index .xp-gallery .gallery-item:nth-child(n) {
   grid-column: auto;
-  aspect-ratio: 4 / 5;
-}
-
-.xp--index .xp-gallery.gallery-1 {
-  max-width: 50%;
+  grid-row: auto;
 }
 
 .xp--index .xp-gallery.gallery-1 .gallery-item:nth-child(n) {
+  aspect-ratio: 16 / 9;
+}
+
+.xp--index .xp-gallery.gallery-2 .gallery-item:nth-child(n) {
   aspect-ratio: 1 / 1;
+}
+
+/* Three photos: one large on the left, two stacked on the right. */
+.xp--index .xp-gallery.gallery-3 {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.xp--index .xp-gallery.gallery-3 .gallery-item:nth-child(n) {
+  aspect-ratio: 4 / 3;
+}
+
+/* The large photo takes the height of the two beside it. */
+.xp--index .xp-gallery.gallery-3 .gallery-item:first-child {
+  position: relative;
+  grid-row: span 2;
+  aspect-ratio: auto;
+}
+
+.xp--index .xp-gallery.gallery-3 .gallery-item:first-child img {
+  position: absolute;
+  inset: 0;
+}
+
+.xp--index .xp-gallery.gallery-4 .gallery-item:nth-child(n) {
+  aspect-ratio: 16 / 9;
 }
 
 /* ---- Tabs layout (Internship on the maroon band, Organization on paper) ---- */

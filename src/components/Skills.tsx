@@ -13,6 +13,9 @@ const Skills = () => {
 
   return (
     <section className="skills-section band" id="skills">
+      <h2 className="skills-heading reveal">
+        my <em>skills</em>
+      </h2>
       <div className="skills-inner section-container">
         <div className="skills-content">
           <h3 className="skills-label reveal">Soft &amp; Hard Skills:</h3>
@@ -52,9 +55,6 @@ const Skills = () => {
             loading="lazy"
             decoding="async"
           />
-          <h2 className="skills-heading">
-            my <em>skills</em>
-          </h2>
         </div>
       </div>
     </section>
