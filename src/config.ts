@@ -35,7 +35,7 @@ export const config = {
     tagline: "Specialized in Economic & Business Law",
     cover: "/images/cover.webp",
     portrait: "/images/portrait.webp",
-    bio: "Born in Bandar Lampung on March 21st 2003, grew up with curiosity and a commitment to improve. I believe every experience is an opportunity to learn and make an impact. This portfolio showcases my journey, highlighting the knowledge, skills, and experiences that continue to shape my professional path.",
+    bio: "A Bachelor of Laws graduate specializing in Economic and Business Law",
   },
   about: {
     title: "About Me",
