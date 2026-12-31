@@ -10,7 +10,6 @@ export function initialFX() {
   const selectors = [
     ".landing-hello",
     ".landing-intro h1 .name-line",
-    ".landing-role-text",
   ];
   const elements = selectors.flatMap((selector) =>
     Array.from(document.querySelectorAll(selector))
@@ -19,8 +18,12 @@ export function initialFX() {
     type: "chars,lines",
     linesClass: "split-line",
   });
+  // The role is long enough to wrap, so keep each word whole.
+  const roleText = new TextSplitter(".landing-role-text", {
+    type: "chars,words",
+  });
   gsap.fromTo(
-    landingText.chars,
+    [...landingText.chars, ...roleText.chars],
     { opacity: 0, y: 80, filter: "blur(5px)" },
     {
       opacity: 1,
@@ -30,19 +33,6 @@ export function initialFX() {
       y: 0,
       stagger: 0.025,
       delay: 0.3,
-    }
-  );
-
-  gsap.fromTo(
-    ".landing-fade",
-    { opacity: 0, y: 30 },
-    {
-      opacity: 1,
-      y: 0,
-      duration: 1.2,
-      ease: "power1.inOut",
-      stagger: 0.12,
-      delay: 0.8,
     }
   );
 

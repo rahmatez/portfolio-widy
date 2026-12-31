@@ -14,9 +14,6 @@ const About = () => {
         />
       </div>
       <div className="about-me">
-        <div>
-          <p className="title">{config.about.title}</p>
-        </div>
         <h2 className="section-heading about-heading">{config.about.heading}</h2>
         <div>
           <p className="para">{config.about.description}</p>

@@ -1,5 +1,5 @@
-/* Cover: the Canva cover photo full-bleed, name on the left, role and bio on
-   the right. It stays the same in both themes, since it sits on a photo. */
+/* Cover: the Canva cover photo full-bleed, name on the left, the one-line
+   intro on the right. It stays the same in both themes, since it sits on a photo. */
 .landing-section {
   position: relative;
   width: 100%;
@@ -83,48 +83,17 @@
   margin: 0 0 6px;
   font-size: clamp(30px, 2.6vw, 46px);
   line-height: 1.1;
-  font-weight: 700;
+  font-weight: 400;
   color: var(--creamColor);
 }
 
-.landing-role-text {
-  /* The splitter wraps lines in blocks; keep them beside the "A". */
+.landing-role-text .split-word {
   display: inline-block;
 }
 
 .landing-role-a {
   font-weight: 300;
   color: var(--bandAccent);
-}
-
-.landing-tagline {
-  margin: 0 0 14px;
-  font-size: 17px;
-  font-weight: 500;
-  color: var(--creamColor);
-}
-
-.landing-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 15px;
-  color: var(--creamColor);
-  border-bottom: 1px solid rgba(243, 233, 215, 0.5);
-  padding-bottom: 2px;
-  transition: color 0.3s ease, border-color 0.3s ease;
-}
-
-.landing-link:hover {
-  color: var(--bandAccent);
-  border-color: var(--bandAccent);
-}
-
-.landing-bio {
-  margin: 22px 0 0;
-  font-size: 14px;
-  line-height: 1.7;
-  color: rgba(243, 233, 215, 0.85);
 }
 
 @media only screen and (max-width: 1024px) {

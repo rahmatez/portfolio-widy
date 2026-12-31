@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import { MdArrowOutward } from "react-icons/md";
 import { useLoading } from "../context/loadingContext";
 import { config } from "../config";
 import { setProgress } from "./utils/loadingProgress";
@@ -7,7 +6,7 @@ import "./styles/Landing.css";
 
 const Landing = () => {
   const { setLoading } = useLoading();
-  const { fullName, nameLines, role, tagline, cover, bio } = config.developer;
+  const { fullName, nameLines, role, cover } = config.developer;
   const [firstLine, secondLine] = nameLines;
 
   // The desktop loader finishes once the cover photo is ready to paint.
@@ -47,17 +46,6 @@ const Landing = () => {
             <span className="landing-role-a">A</span>{" "}
             <span className="landing-role-text">{role}</span>
           </p>
-          <p className="landing-tagline landing-fade">{tagline}</p>
-          <a
-            className="landing-link landing-fade"
-            href={config.contact.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-cursor="disable"
-          >
-            {config.contact.linkedinLabel} <MdArrowOutward />
-          </a>
-          <p className="landing-bio landing-fade">{bio}</p>
         </div>
       </div>
     </section>

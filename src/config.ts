@@ -31,15 +31,12 @@ export const config = {
   developer: {
     fullName: "Tri Nur Widiya Ningrum",
     nameLines: ["Tri Nur", "Widiya Ningrum"],
-    role: "Legal Researcher",
-    tagline: "Specialized in Economic & Business Law",
+    role: "Bachelor of Laws graduate specializing in Economic and Business Law",
     cover: "/images/cover.webp",
     portrait: "/images/portrait.webp",
-    bio: "A Bachelor of Laws graduate specializing in Economic and Business Law",
   },
   about: {
-    title: "About Me",
-    heading: "I'm Tri Nur Widiya Ningrum",
+    heading: "About Me",
     description:
       "A Bachelor of Laws graduate specializing in Economic and Business Law, with proven academic excellence. Recognized as an outstanding law student (2024 and 2025) for achievements in prestigious national and international legal competitions. Gained practical experience through legal internships at CNN Indonesia and Polresta Malang Kota, with competencies in legal research, legal writing, legal analysis, and contract drafting. Demonstrates strong analytical and communication skills, adaptability, and a commitment to continuous professional development and delivering contributions both independently and in teams within a professional environment.",
   },
