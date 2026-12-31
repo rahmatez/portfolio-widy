@@ -11,8 +11,7 @@ type View = "scroll" | "grid";
 const FILTERS: { id: Filter; label: string }[] = [
   { id: "all", label: "All" },
   { id: "awards", label: "Awards" },
-  { id: "delegate", label: "Delegate" },
-  { id: "courses", label: "Courses" },
+  { id: "certificates", label: "Certificates" },
 ];
 
 // Thumbnails show in the band; the viewer swaps in the full-size scan.

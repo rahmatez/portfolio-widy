@@ -134,8 +134,9 @@
   margin-top: 0;
 }
 
-.xp-points {
-  margin-bottom: 30px;
+/* Doubled class so the shared ".entry-points { margin: 0 }" can't reset it. */
+.xp-points.xp-points {
+  margin-bottom: 48px;
 }
 
 .xp-points li {

@@ -114,6 +114,26 @@
   aspect-ratio: 16 / 9;
 }
 
+.gallery-file {
+  position: relative;
+  cursor: pointer;
+}
+
+.gallery-file-badge {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--onAccent);
+  background-color: var(--accentColor);
+}
+
 .gallery-1 .gallery-item {
   aspect-ratio: 4 / 3;
 }

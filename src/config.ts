@@ -6,9 +6,14 @@ export interface Photo {
   alt: string;
   // CSS object-position, to keep the subject in frame when cropped.
   position?: string;
+  // A PDF that this tile opens in a new tab instead of the photo viewer.
+  file?: string;
+  // Width / height of the image: when every photo has one, each tile takes
+  // its image's shape so the whole image shows at one shared height.
+  ratio?: number;
 }
 
-export type CertificateGroup = "awards" | "delegate" | "courses";
+export type CertificateGroup = "awards" | "certificates";
 
 export interface Certificate {
   // File name under /images/certificates (thumbnail) and /full (scan).
@@ -114,6 +119,7 @@ export const config = {
       ],
       photos: [
         { src: "/images/experience/awmun24-1.webp", alt: "Delegates negotiating during an unmoderated caucus" },
+        { src: "/images/experience/awmun24-4.webp", alt: "With fellow delegates in the UNHRC committee room" },
         { src: "/images/experience/awmun24-2.webp", alt: "Seated behind the Indonesia placard", position: "50% 35%" },
         { src: "/images/experience/awmun24-3.webp", alt: "Speaking during the UNHRC session" },
       ],
@@ -183,8 +189,12 @@ export const config = {
         "Published an article with the theme “The urgency of Privacy and Data Protection in Indonesia from the Perspective of Human Rights”.",
       ],
       photos: [
-        { src: "/images/experience/ajls-2.webp", alt: "Cover of the Asian Journal of Legal Studies Vol. 10" },
-        { src: "/images/experience/ajls-3.webp", alt: "Table of contents listing the article", position: "50% 0%" },
+        {
+          src: "/images/experience/ajls-pdf.webp",
+          alt: "Asian Journal of Legal Studies Vol. 10, cover and table of contents (PDF)",
+          file: "/files/ajls-2022.pdf",
+          ratio: 1566 / 1089,
+        },
       ],
     },
     {
@@ -340,15 +350,15 @@ export const config = {
     { image: "akm-winner", group: "awards", alt: "1st Winner certificate, Piala Abdul Kahar Mudzakkir X" },
     { image: "alsa-conference", group: "awards", alt: "Best Group certificate, ALSA Conference Singapore" },
     { image: "ajls", group: "awards", alt: "Certificate of Publication, Asian Journal of Legal Studies" },
-    { image: "microsoft-office", group: "courses", alt: "Microsoft Office Desktop Application certificate" },
-    { image: "pekan-hukum-pidana", group: "delegate", alt: "Participant certificate, National Legal Opinion Competition Pekan Hukum Pidana" },
-    { image: "awmun24", group: "delegate", alt: "Delegate certificate, Asia World Model United Nations 2024" },
-    { image: "ayimun", group: "delegate", alt: "Delegate certificate, Asia Youth International Model United Nations" },
-    { image: "awmun21", group: "delegate", alt: "Delegate certificate, Asia World Model United Nations 2021" },
-    { image: "studec-germany", group: "courses", alt: "Studec Germany classes certificate" },
-    { image: "studec-korea", group: "courses", alt: "Studec South Korea classes certificate" },
-    { image: "studec-japan", group: "courses", alt: "Studec Japan classes certificate" },
-    { image: "studec-ireland", group: "courses", alt: "Studec Ireland classes certificate" },
+    { image: "microsoft-office", group: "certificates", alt: "Microsoft Office Desktop Application certificate" },
+    { image: "pekan-hukum-pidana", group: "certificates", alt: "Participant certificate, National Legal Opinion Competition Pekan Hukum Pidana" },
+    { image: "awmun24", group: "certificates", alt: "Delegate certificate, Asia World Model United Nations 2024" },
+    { image: "ayimun", group: "certificates", alt: "Delegate certificate, Asia Youth International Model United Nations" },
+    { image: "awmun21", group: "certificates", alt: "Delegate certificate, Asia World Model United Nations 2021" },
+    { image: "studec-germany", group: "certificates", alt: "Studec Germany classes certificate" },
+    { image: "studec-korea", group: "certificates", alt: "Studec South Korea classes certificate" },
+    { image: "studec-japan", group: "certificates", alt: "Studec Japan classes certificate" },
+    { image: "studec-ireland", group: "certificates", alt: "Studec Ireland classes certificate" },
   ] as Certificate[],
   contact: {
     phone: "+62-822-7114-6002",

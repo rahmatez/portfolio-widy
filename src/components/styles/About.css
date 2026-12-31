@@ -43,9 +43,10 @@
   filter: blur(30px);
 }
 
-.about-heading {
+/* Doubled class so the shared ".section-heading" size can't override it. */
+.about-heading.about-heading {
   margin-bottom: 28px;
-  font-size: clamp(38px, 4.2vw, 72px);
+  font-size: clamp(32px, 3.4vw, 58px);
 }
 
 .about-me p {
